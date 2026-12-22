@@ -8,6 +8,7 @@
 | Surge 面板 | Surge 模式、累计流量、内存、出口、DNS 缓存、活跃连接、延迟与服务可达性 | 中号 | [一键导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fsurge-panel%2FSurge_Panel.scripting%22%5D) |
 | 越南盾人民币汇率 | 1 元换多少盾、1 万盾换多少元，含常用金额对照，数据每日更新 | 中号 | [一键导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fvnd-cny%2FVND_CNY.scripting%22%5D) |
 | WorkBuddy 模型倍率 | WorkBuddy 各模型积分倍率一览，倍率越高耗积分越快 | 大号 | [一键导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fworkbuddy-rates%2FWorkBuddy_Rates.scripting%22%5D) |
+| 机场用量 | 69云/NiceDuck/FlowerCloud 流量用量、剩余与到期倒计时 | 中号 | [导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fairport-usage%2FAirport_Usage.scripting%22%5D) |
 
 ## 怎么用
 
