@@ -42,6 +42,8 @@ async function run() {
   // 先读一次日历触发系统授权弹窗，再进说明页
   let denied = false
   const calendars: string[] = []
+  try { await (Script as any).requestAccess?.(['calendar']) } catch {}
+  try { await (Calendar as any).requestAccess?.() } catch {}
   try {
     const now = new Date()
     const end = new Date(now)
