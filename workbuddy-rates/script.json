@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": null,
+    "homepage": "https://github.com/capbeard",
+    "name": "capbeard"
+  },
+  "color": "rgba(10, 132, 255, 1)",
+  "contributors": [],
+  "description": "WorkBuddy model rate multiplier widget",
+  "entry": "index.tsx",
+  "icon": "chart.bar.fill",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Shows WorkBuddy model rate multipliers exported hourly from the home NAS. Requires Tailscale.",
+    "zh": "显示 WorkBuddy 各模型积分倍率，数据由飞牛每小时导出，需 Tailscale 连接。"
+  },
+  "localizedNames": {
+    "en": "WorkBuddy Rates",
+    "zh": "WorkBuddy 模型倍率"
+  },
+  "name": "WorkBuddy Rates",
+  "permissions": null,
+  "remoteResource": {
+    "autoUpdateInterval": 86400,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/workbuddy-rates/WorkBuddy_Rates.scripting"
+  },
+  "runInApp": true,
+  "version": "1.0.1"
+}

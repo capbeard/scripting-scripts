@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": null,
+    "homepage": "https://github.com/capbeard",
+    "name": "capbeard"
+  },
+  "color": "rgba(218, 37, 29, 1)",
+  "contributors": [],
+  "description": "VND/CNY exchange rate widget",
+  "entry": "index.tsx",
+  "icon": "dollarsign.arrow.circlepath",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Vietnamese dong to Chinese yuan exchange rate widget with common amount conversions.",
+    "zh": "越南盾与人民币汇率小组件，含常用金额对照，数据每日更新。"
+  },
+  "localizedNames": {
+    "en": "VND CNY Rate",
+    "zh": "越南盾人民币汇率"
+  },
+  "name": "VND CNY Rate",
+  "permissions": null,
+  "remoteResource": {
+    "autoUpdateInterval": 86400,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/vnd-cny/VND_CNY.scripting"
+  },
+  "runInApp": true,
+  "version": "1.0.3"
+}

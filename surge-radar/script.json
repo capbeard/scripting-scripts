@@ -1,0 +1,36 @@
+{
+  "name": "Surge 网络诊断雷达",
+  "entry": "index.tsx",
+  "icon": "dot.radiowaves.left.and.right",
+  "color": "rgba(76, 141, 255, 1)",
+  "version": "1.0.3",
+  "runInApp": true,
+  "description": "出口 IP / 参考评分 / 延迟 / 流媒体与 AI 网页可达性，顶部显示 Surge 累计流量、活跃连接、DNS 缓存与内存。只读 HTTP API，不改配置。",
+  "localizedNames": {
+    "zh": "Surge 网络诊断雷达",
+    "en": "Surge Network Radar"
+  },
+  "localizedDescriptions": {
+    "zh": "出口 IP / 参考评分 / 延迟 / 流媒体与 AI 网页可达性，顶部显示 Surge 累计流量、活跃连接、DNS 缓存与内存。只读 HTTP API，不改配置。",
+    "en": "Exit IP, reference score, latency, web reachability, plus Surge traffic, active connections, DNS cache and memory via the read-only HTTP API."
+  },
+  "author": {
+    "name": "capbeard",
+    "homepage": "https://github.com/capbeard/scripting-scripts"
+  },
+  "contributors": [
+    {
+      "name": "your98k（原作 Stash-Panel network-radar）",
+      "homepage": "https://github.com/your98k/Stash-Panel"
+    },
+    {
+      "name": "群内 Loon Panel（顶部统计行布局与部分图标）"
+    }
+  ],
+  "remoteResource": {
+    "autoUpdateInterval": 3600,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/surge-radar/Surge_Radar.scripting"
+  },
+  "permissions": null,
+  "intentInputTypes": []
+}

@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": null,
+    "homepage": "https://github.com/capbeard",
+    "name": "capbeard"
+  },
+  "color": "rgba(10, 132, 255, 1)",
+  "contributors": [],
+  "description": "Surge status widget via HTTP API",
+  "entry": "index.tsx",
+  "icon": "gauge.with.dots.needle.67percent",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Surge status widget via HTTP API: mode, traffic, memory, exit, DNS cache, active connections, latency and service reachability.",
+    "zh": "通过 Surge HTTP API 显示模式、累计流量、内存、出口、DNS 缓存、活跃连接、延迟与服务可达性的桌面小组件。"
+  },
+  "localizedNames": {
+    "en": "Surge Panel",
+    "zh": "Surge 面板"
+  },
+  "name": "Surge Panel",
+  "permissions": null,
+  "remoteResource": {
+    "autoUpdateInterval": 86400,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/surge-panel/Surge_Panel.scripting"
+  },
+  "runInApp": true,
+  "version": "1.0.6"
+}
