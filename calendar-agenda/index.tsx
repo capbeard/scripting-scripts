@@ -1,7 +1,7 @@
 // 日历行程 index.tsx — 说明页：触发日历权限、列可用日历、刷新小组件
 import { Button, Calendar, CalendarEvent, List, Navigation, NavigationStack, Script, Section, Text, VStack, Widget, useState } from 'scripting'
 
-function App(p: { calendars: string[]; denied: boolean }) {
+function App(p: { calendars: string[]; denied: boolean; diag: string }) {
   const [msg, setMsg] = useState('')
   return (
     <NavigationStack>
@@ -29,6 +29,15 @@ function App(p: { calendars: string[]; denied: boolean }) {
             </VStack>
           )}
         </Section>
+        <Section header={<Text>诊断</Text>}>
+          <Text font={13}>{p.diag}</Text>
+          <Button title="点这里授权日历" action={async () => {
+            try {
+              const picked: any = await (Calendar as any).presentChooser(true)
+              setMsg('已选择 ' + (Array.isArray(picked) ? picked.length : 0) + ' 个日历，权限应已开启，点下面刷新小组件。')
+            } catch (e: any) { setMsg('授权失败：' + String(e?.message ?? e)) }
+          }} />
+        </Section>
         <Section>
           <Button title="立即刷新小组件" action={() => { Widget.reloadAll(); setMsg('已请求刷新，稍等片刻看桌面。') }} />
           {msg ? <Text font={13}>{msg}</Text> : null}
@@ -41,6 +50,7 @@ function App(p: { calendars: string[]; denied: boolean }) {
 async function run() {
   // 先读一次日历触发系统授权弹窗，再进说明页
   let denied = false
+  let diag = ''
   const calendars: string[] = []
   try { await (Script as any).requestAccess?.(['calendar']) } catch {}
   try { await (Calendar as any).requestAccess?.() } catch {}
@@ -48,9 +58,11 @@ async function run() {
     const now = new Date()
     const end = new Date(now)
     end.setDate(end.getDate() + 7)
-    await CalendarEvent.getAll(now, end)
-  } catch {
+    const evs: any = await CalendarEvent.getAll(now, end)
+    diag = '读到未来7天行程 ' + (Array.isArray(evs) ? evs.length : '?') + ' 条'
+  } catch (e: any) {
     denied = true
+    diag = '读取行程出错：' + String(e?.message ?? e)
   }
   try {
     const list: any = await Calendar.forEvents()
@@ -61,7 +73,8 @@ async function run() {
       }
     }
   } catch {}
-  await Navigation.present(<App calendars={calendars} denied={denied} />)
+  diag += '；日历 ' + calendars.length + ' 个'
+  await Navigation.present(<App calendars={calendars} denied={denied} diag={diag} />)
   Script.exit()
 }
 
