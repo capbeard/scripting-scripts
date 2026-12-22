@@ -1,4 +1,5 @@
 // 日历行程 index.tsx — 说明页：触发日历权限、列可用日历、刷新小组件
+import * as S from 'scripting'
 import { Button, Calendar, CalendarEvent, List, Navigation, NavigationStack, Script, Section, Text, VStack, Widget, useState } from 'scripting'
 
 function App(p: { calendars: string[]; denied: boolean; diag: string }) {
@@ -52,17 +53,18 @@ async function run() {
   let denied = false
   let diag = ''
   const calendars: string[] = []
-  try { await (Script as any).requestAccess?.(['calendar']) } catch {}
+  try { const g: any = await (Script as any).requestAccess?.(['calendar']); diag = 'requestAccess=' + JSON.stringify(g) + '；' } catch (e: any) { diag = 'requestAccess出错:' + String(e?.message ?? e) + '；' }
+  diag += 'Calendar=' + typeof (S as any).Calendar + ' CalendarEvent=' + typeof (S as any).CalendarEvent + ' 相关导出=' + Object.keys(S).filter(k => /calend|event|remind/i.test(k)).join(',') + '；'
   try { await (Calendar as any).requestAccess?.() } catch {}
   try {
     const now = new Date()
     const end = new Date(now)
     end.setDate(end.getDate() + 7)
     const evs: any = await CalendarEvent.getAll(now, end)
-    diag = '读到未来7天行程 ' + (Array.isArray(evs) ? evs.length : '?') + ' 条'
+    diag += '读到未来7天行程 ' + (Array.isArray(evs) ? evs.length : '?') + ' 条'
   } catch (e: any) {
     denied = true
-    diag = '读取行程出错：' + String(e?.message ?? e)
+    diag += '读取行程出错：' + String(e?.message ?? e)
   }
   try {
     const list: any = await Calendar.forEvents()
