@@ -76,7 +76,6 @@ function timeStr(ts: number): string {
 function expireText(expire: number): { text: string; color: string } {
   if (!expire) return { text: '到期未知', color: ORANGE }
   const expSec = expire > 1e12 ? Math.floor(expire / 1000) : expire
-  if (expSec < 946684800) return { text: '到期未知', color: ORANGE }
   const days = Math.ceil((expSec * 1000 - Date.now()) / 86400000)
   if (days < 0) return { text: '已到期', color: RED }
   if (days === 0) return { text: '今天到期', color: RED }
