@@ -75,7 +75,9 @@ function timeStr(ts: number): string {
 }
 function expireText(expire: number): { text: string; color: string } {
   if (!expire) return { text: '到期未知', color: ORANGE }
-  const days = Math.ceil((expire * 1000 - Date.now()) / 86400000)
+  const expSec = expire > 1e12 ? Math.floor(expire / 1000) : expire
+  if (expSec < 946684800) return { text: '到期未知', color: ORANGE }
+  const days = Math.ceil((expSec * 1000 - Date.now()) / 86400000)
   if (days < 0) return { text: '已到期', color: RED }
   if (days === 0) return { text: '今天到期', color: RED }
   return { text: `剩 ${days} 天`, color: days < 7 ? RED : days < 30 ? ORANGE : GREEN }
@@ -117,7 +119,7 @@ function AirportRow(p: { row: Row; barWidth: number }) {
   const ratio = info.total > 0 ? used / info.total : 0
   const exp = expireText(info.expire)
   return (
-    <VStack alignment="leading" spacing={3}>
+    <VStack alignment="leading" spacing={2}>
       <HStack spacing={6} alignment="center">
         <Text font={13} fontWeight="semibold" foregroundStyle={T1} lineLimit={1}>{row.name}</Text>
         <Text font={11} monospacedDigit foregroundStyle={T2} lineLimit={1}>
@@ -171,8 +173,8 @@ async function main() {
   )
 
   const view = (
-    <VStack alignment="leading" spacing={isSmall ? 8 : 10}
-      padding={{ top: 14, bottom: 10, leading: 14, trailing: 14 }}
+    <VStack alignment="leading" spacing={isSmall ? 7 : 7}
+      padding={{ top: 12, bottom: 12, leading: 14, trailing: 14 }}
       frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}>
       {header}
       {shown.map(r => <AirportRow key={r.id} row={r} barWidth={barWidth} />)}
