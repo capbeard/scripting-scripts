@@ -47,18 +47,18 @@ function parseUserinfo(s: string): Info | null {
 }
 
 async function fetchInfo(url: string): Promise<Info | null> {
-  for (const method of ['HEAD', 'GET']) {
-    try {
-      const res: any = await sFetch(url, {
-        method, timeout: 10, allowInsecureRequest: true,
-        headers: { 'User-Agent': 'Surge/6.1.0' },
-      } as any)
-      const info = parseUserinfo(headerValue(res, 'subscription-userinfo'))
-      if (info) return info
-      // HEAD 没拿到用量头就再 GET 一次；GET 还没有就是真没有
-      if (method === 'GET') return null
-    } catch {
-      if (method === 'GET') return null
+  const urls = [url]
+  if (!/[?&]flag=/.test(url)) urls.push(url + (url.includes('?') ? '&' : '?') + 'flag=clash.meta')
+  for (const u of urls) {
+    for (const ua of ['clash.meta/v1.19.0','Surge/6.1.0','Quantumult%20X/1.0.30','sing-box/1.11.0']) {
+      try {
+        const res: any = await sFetch(u, {
+          method: 'GET', timeout: 10, allowInsecureRequest: true,
+          headers: { 'User-Agent': ua },
+        } as any)
+        const info = parseUserinfo(headerValue(res, 'subscription-userinfo'))
+        if (info) return info
+      } catch {}
     }
   }
   return null
