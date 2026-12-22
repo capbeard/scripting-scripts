@@ -54,7 +54,7 @@ async function run() {
   let diag = ''
   const calendars: string[] = []
   try { const g: any = await (Script as any).requestAccess?.(['calendar']); diag = 'requestAccess=' + JSON.stringify(g) + '；' } catch (e: any) { diag = 'requestAccess出错:' + String(e?.message ?? e) + '；' }
-  diag += 'Calendar=' + typeof (S as any).Calendar + ' CalendarEvent=' + typeof (S as any).CalendarEvent + ' 相关导出=' + Object.keys(S).filter(k => /calend|event|remind/i.test(k)).join(',') + '；'
+  diag += 'Calendar=' + typeof (S as any).Calendar + ' CalendarEvent=' + typeof (S as any).CalendarEvent + ' 相关导出=' + Object.keys(S).sort().join(',') + '；'
   try { await (Calendar as any).requestAccess?.() } catch {}
   try {
     const now = new Date()
