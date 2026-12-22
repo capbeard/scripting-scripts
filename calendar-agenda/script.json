@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": null,
+    "homepage": "https://github.com/capbeard",
+    "name": "capbeard"
+  },
+  "color": "rgba(10, 132, 255, 1)",
+  "contributors": [],
+  "description": "Calendar agenda widget",
+  "entry": "index.tsx",
+  "icon": "calendar",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Today's remaining events and the next 7 days at a glance, from your iOS calendars.",
+    "zh": "一眼看今天剩余行程和未来 7 天安排，数据来自 iOS 日历。"
+  },
+  "localizedNames": {
+    "en": "Calendar Agenda",
+    "zh": "日历行程"
+  },
+  "name": "Calendar Agenda",
+  "permissions": null,
+  "remoteResource": {
+    "autoUpdateInterval": 86400,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/calendar-agenda/Calendar_Agenda.scripting"
+  },
+  "runInApp": true,
+  "version": "1.0.0"
+}
