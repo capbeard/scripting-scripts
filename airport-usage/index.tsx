@@ -6,21 +6,24 @@ const gPrompt = (options: any) => Dialog.prompt(options)
 const gConfirm = (message: string) => Dialog.confirm(message)
 
 async function testSub(url: string): Promise<string> {
-  for (const method of ['HEAD', 'GET']) {
-    try {
-      const res: any = await sFetch(url, {
-        method, timeout: 10, allowInsecureRequest: true,
-        headers: { 'User-Agent': 'Surge/6.1.0' },
-      } as any)
-      const h = res?.headers
-      const v = h && typeof h.get === 'function' ? h.get('subscription-userinfo') : (h?.['subscription-userinfo'] || '')
-      if (v) return '取到用量信息，保存成功'
-      if (method === 'GET') return '链接能打开，但没返回用量信息（机场可能不支持，或订阅开关关着）'
-    } catch {
-      if (method === 'GET') return '连不上这个链接，检查地址是否完整'
+  const urls = [url]
+  if (!/[?&]flag=/.test(url)) urls.push(url + (url.includes('?') ? '&' : '?') + 'flag=clash.meta')
+  let opened = false
+  for (const u of urls) {
+    for (const ua of ['clash.meta/v1.19.0','Surge/6.1.0','Quantumult%20X/1.0.30','sing-box/1.11.0']) {
+      try {
+        const res: any = await sFetch(u, {
+          method: 'GET', timeout: 10, allowInsecureRequest: true,
+          headers: { 'User-Agent': ua },
+        } as any)
+        opened = true
+        const h = res?.headers
+        const v = h && typeof h.get === 'function' ? h.get('subscription-userinfo') : (h?.['subscription-userinfo'] || h?.['Subscription-Userinfo'] || '')
+        if (v) return '取到用量信息，保存成功'
+      } catch {}
     }
   }
-  return ''
+  return opened ? '链接能打开，但没返回用量信息（试试机场后台的 Clash 订阅链接；FlowerCloud 还要先开订阅开关）' : '连不上这个链接，检查地址是否完整'
 }
 
 function ConfigView() {
