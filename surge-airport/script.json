@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": null,
+    "homepage": "https://github.com/capbeard",
+    "name": "capbeard"
+  },
+  "color": "rgba(10, 132, 255, 1)",
+  "contributors": [],
+  "description": "Surge policy groups and airport usage in one large widget",
+  "entry": "index.tsx",
+  "icon": "airplane",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Selected node per Surge policy group plus airport usage and expiry.",
+    "zh": "各策略组选中节点加三家机场用量到期，大号合并小组件。"
+  },
+  "localizedNames": {
+    "en": "Surge Groups Airports",
+    "zh": "Surge 策略组机场"
+  },
+  "name": "Surge Groups Airports",
+  "permissions": null,
+  "remoteResource": {
+    "autoUpdateInterval": 86400,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/surge-airport/Surge_Airport.scripting"
+  },
+  "runInApp": true,
+  "version": "1.0.0"
+}
