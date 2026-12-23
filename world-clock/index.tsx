@@ -6,8 +6,8 @@ function App() {
       <List navigationTitle="世界时钟">
         <Section header={<Text>使用方法</Text>}>
           <VStack alignment="leading" spacing={6} padding={{ top: 6, bottom: 6 }}>
-            <Text font={15}>中号：胡志明、北京、东京、伦敦</Text>
-            <Text font={15}>大号：再加纽约、洛杉矶、悉尼、UTC</Text>
+            <Text font={15}>北京、胡志明、纽约、葡萄牙</Text>
+            <Text font={15}>中号大号都是这四个时区</Text>
             <Text font={13}>自动处理夏令时，每分钟刷新；橙色日期表示与本地不同一天。</Text>
           </VStack>
         </Section>
