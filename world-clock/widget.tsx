@@ -9,14 +9,10 @@ const CARD = { light: '#F2F2F7', dark: '#2C2C2E' }
 
 type Zone = { city: string; tz: string }
 const ZONES: Zone[] = [
-  { city: '胡志明', tz: 'Asia/Ho_Chi_Minh' },
   { city: '北京', tz: 'Asia/Shanghai' },
-  { city: '东京', tz: 'Asia/Tokyo' },
-  { city: '伦敦', tz: 'Europe/London' },
+  { city: '胡志明', tz: 'Asia/Ho_Chi_Minh' },
   { city: '纽约', tz: 'America/New_York' },
-  { city: '洛杉矶', tz: 'America/Los_Angeles' },
-  { city: '悉尼', tz: 'Australia/Sydney' },
-  { city: 'UTC', tz: 'UTC' },
+  { city: '葡萄牙', tz: 'Europe/Lisbon' },
 ]
 
 function parts(tz: string, now: Date) {
@@ -79,7 +75,7 @@ async function main() {
     )
   } else if (family === 'systemLarge') {
     view = (
-      <VStack alignment="leading" spacing={10} padding={{ top: 14, bottom: 10, leading: 16, trailing: 16 }}
+      <VStack alignment="leading" spacing={16} padding={{ top: 14, bottom: 10, leading: 16, trailing: 16 }}
         frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}>
         {header}
         {ZONES.map(z => <Row key={z.tz} z={z} now={now} big />)}
