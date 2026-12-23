@@ -10,6 +10,7 @@
 | WorkBuddy 模型倍率 | WorkBuddy 各模型积分倍率一览，倍率越高耗积分越快 | 大号 | [一键导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fworkbuddy-rates%2FWorkBuddy_Rates.scripting%22%5D) |
 | 机场用量 | 69云/NiceDuck/FlowerCloud 流量用量、剩余与到期倒计时 | 中号 | [导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fairport-usage%2FAirport_Usage.scripting%22%5D) |
 | 日历行程 | 今天剩余行程与未来 7 天安排，读 iOS 日历 | 中号/大号 | [一键导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fcalendar-agenda%2FCalendar_Agenda.scripting%22%5D) |
+| WorkBuddy 积分 | WorkBuddy 剩余积分、到期倒计时与每天需消耗量 | 中号/大号 | [一键导入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fcapbeard%2Fscripting-scripts%2Fmain%2Fworkbuddy-credits%2FWorkBuddy_Credits.scripting%22%5D) |
 
 ## 怎么用
 
@@ -20,7 +21,7 @@
 ## 注意事项
 
 - Surge 网络诊断雷达和 Surge 面板要读本机 Surge 的数据：先在 Surge 里开启 HTTP API，再在两个脚本的设置页填入 Surge HTTP API 密钥（默认地址 127.0.0.1:6171）。
-- WorkBuddy 模型倍率的数据来自家里飞牛 NAS 每小时导出的文件，手机需要连 Tailscale 才能取到；连不上时显示上次缓存。
+- WorkBuddy 模型倍率和 WorkBuddy 积分的数据来自家里飞牛 NAS 每小时导出的文件，手机需要连 Tailscale 才能取到；连不上时显示上次缓存。
 - 越南盾人民币汇率不用配置，导入就能用。
 
 每个脚本目录里有源码和打包好的 `.scripting` 安装包，目录内的 README 有各自的说明。
