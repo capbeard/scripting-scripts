@@ -1,6 +1,6 @@
 // WorkBuddy 积分+倍率 大号合并 widget.tsx v1.0.0
 import { RefreshIntent } from './app_intents'
-import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, Button, Widget, fetch as sFetch } from 'scripting'
+import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, Divider, Button, Widget, fetch as sFetch } from 'scripting'
 
 const RED = '#FF3B30', ORANGE = '#FF9500', BLUE = '#0A84FF', GREEN = '#34C759'
 const T1 = { light: '#1C1C1E', dark: '#FFFFFF' }
@@ -84,7 +84,7 @@ async function main() {
   }
   const half = Math.ceil(models.length / 2)
   const view = (
-    <VStack alignment="leading" spacing={6} padding={{ top: 12, bottom: 8, leading: 14, trailing: 14 }}
+    <VStack alignment="leading" spacing={9} padding={{ top: 12, bottom: 8, leading: 14, trailing: 14 }}
       frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}>
       <HStack spacing={6} alignment="center">
         <Text font={15} fontWeight="semibold" foregroundStyle={T1} lineLimit={1}>WorkBuddy 积分 · 倍率</Text>
@@ -95,6 +95,7 @@ async function main() {
         </Button>
       </HStack>
       {creditsView}
+      <Divider />
       {models.length ? (
         <HStack spacing={12} alignment="top">
           <VStack alignment="leading" spacing={3} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
