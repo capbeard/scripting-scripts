@@ -73,13 +73,13 @@ function Bar(p: { m: Model; width: number }) {
 // 大号两列行：名称+倍率一行，条在下面
 function Row(p: { m: Model }) {
   return (
-    <VStack alignment="leading" spacing={2} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
+    <VStack alignment="leading" spacing={1} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
       <HStack spacing={4} alignment="center">
-        <Text font={11.5} foregroundStyle={T1} lineLimit={1} minScaleFactor={0.7}>{p.m.name}</Text>
+        <Text font={11} foregroundStyle={T1} lineLimit={1} minScaleFactor={0.6}>{p.m.name}</Text>
         <Spacer />
         <Text font={13} fontWeight="semibold" monospacedDigit foregroundStyle={colorOf(p.m)} lineLimit={1}>{rateText(p.m)}</Text>
       </HStack>
-      <Bar m={p.m} width={138} />
+      <Bar m={p.m} width={128} />
     </VStack>
   )
 }
@@ -132,14 +132,14 @@ async function main() {
       const left = models.slice(0, half)
       const right = models.slice(half)
       view = (
-        <VStack alignment="leading" spacing={6} padding={{ top: 14, bottom: 10, leading: 14, trailing: 14 }}
+        <VStack alignment="leading" spacing={4} padding={{ top: 12, bottom: 8, leading: 14, trailing: 14 }}
           frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}>
           {header}
-          <HStack spacing={14} alignment="top">
-            <VStack alignment="leading" spacing={5} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
+          <HStack spacing={12} alignment="top">
+            <VStack alignment="leading" spacing={3} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
               {left.map(m => <Row key={m.id} m={m} />)}
             </VStack>
-            <VStack alignment="leading" spacing={5} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
+            <VStack alignment="leading" spacing={3} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
               {right.map(m => <Row key={m.id} m={m} />)}
             </VStack>
           </HStack>
@@ -166,7 +166,7 @@ async function main() {
       )
     } else {
       // 中号：前 8 高倍率 + 最低三名一行
-      const top = models.slice(0, 8)
+      const top = models.slice(0, 6)
       const lowest = models.slice(-3).reverse()
       view = (
         <VStack alignment="leading" spacing={5} padding={{ top: 14, bottom: 10, leading: 14, trailing: 14 }}
