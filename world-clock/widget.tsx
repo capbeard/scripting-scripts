@@ -34,18 +34,20 @@ function offsetLabel(tz: string, now: Date): string {
   return v.replace('GMT', 'UTC')
 }
 
-function Row(p: { z: Zone; now: Date; big?: boolean }) {
+function Row(p: { z: Zone; now: Date; big?: boolean; compact?: boolean }) {
   const t = parts(p.z.tz, p.now)
   const day = dayLabel(p.z.tz, p.now)
   return (
     <HStack spacing={6} alignment="center">
-      <VStack alignment="leading" spacing={0}>
-        <Text font={13} fontWeight="semibold" foregroundStyle={T1} lineLimit={1}>{p.z.city}</Text>
-        <Text font={10.5} foregroundStyle={T2} lineLimit={1}>{offsetLabel(p.z.tz, p.now)}</Text>
-      </VStack>
+      {p.compact
+        ? <Text font={13} fontWeight="semibold" foregroundStyle={T1} lineLimit={1}>{p.z.city}</Text>
+        : <VStack alignment="leading" spacing={0}>
+            <Text font={13} fontWeight="semibold" foregroundStyle={T1} lineLimit={1}>{p.z.city}</Text>
+            <Text font={10.5} foregroundStyle={T2} lineLimit={1}>{offsetLabel(p.z.tz, p.now)}</Text>
+          </VStack>}
       <Spacer />
       <Text font={11} foregroundStyle={day === '今天' ? T2 : ORANGE} lineLimit={1}>{`${day} ${t.month}/${t.day} ${t.weekday}`}</Text>
-      <Text font={p.big ? 22 : 19} fontWeight="semibold" monospacedDigit foregroundStyle={T1} lineLimit={1}>{`${t.hour}:${t.minute}`}</Text>
+      <Text font={p.big ? 22 : p.compact ? 17 : 19} fontWeight="semibold" monospacedDigit foregroundStyle={T1} lineLimit={1}>{`${t.hour}:${t.minute}`}</Text>
     </HStack>
   )
 }
@@ -84,10 +86,10 @@ async function main() {
     )
   } else {
     view = (
-      <VStack alignment="leading" spacing={7} padding={{ top: 14, bottom: 10, leading: 16, trailing: 16 }}
+      <VStack alignment="leading" spacing={5} padding={{ top: 12, bottom: 8, leading: 16, trailing: 16 }}
         frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}>
         {header}
-        {ZONES.slice(0, 4).map(z => <Row key={z.tz} z={z} now={now} />)}
+        {ZONES.slice(0, 4).map(z => <Row key={z.tz} z={z} now={now} compact />)}
         <Spacer />
       </VStack>
     )
