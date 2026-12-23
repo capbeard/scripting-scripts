@@ -12,8 +12,8 @@
   "iconImage": null,
   "intentInputTypes": [],
   "localizedDescriptions": {
-    "en": "Shows time in Ho Chi Minh, Beijing, Tokyo, London, New York, Los Angeles, Sydney and UTC.",
-    "zh": "显示胡志明、北京、东京、伦敦、纽约、洛杉矶、悉尼与 UTC 时间。"
+    "en": "Shows time in Beijing, Ho Chi Minh, New York and Portugal.",
+    "zh": "显示北京、胡志明、纽约、葡萄牙时间。"
   },
   "localizedNames": {
     "en": "World Clock",
@@ -26,5 +26,5 @@
     "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/world-clock/World_Clock.scripting"
   },
   "runInApp": true,
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
