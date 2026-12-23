@@ -1,0 +1,30 @@
+{
+  "author": {
+    "email": null,
+    "homepage": "https://github.com/capbeard",
+    "name": "capbeard"
+  },
+  "color": "rgba(10, 132, 255, 1)",
+  "contributors": [],
+  "description": "WorkBuddy credits and model rates in one large widget",
+  "entry": "index.tsx",
+  "icon": "chart.bar.fill",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Credits remaining, expiry countdown and all model rates in one large widget. Requires Tailscale.",
+    "zh": "积分剩余、到期倒计时与全部模型倍率合并大号小组件，需 Tailscale。"
+  },
+  "localizedNames": {
+    "en": "WorkBuddy Credits Rates",
+    "zh": "WorkBuddy 积分倍率"
+  },
+  "name": "WorkBuddy Credits Rates",
+  "permissions": null,
+  "remoteResource": {
+    "autoUpdateInterval": 86400,
+    "url": "https://raw.githubusercontent.com/capbeard/scripting-scripts/main/workbuddy-all/WorkBuddy_All.scripting"
+  },
+  "runInApp": true,
+  "version": "1.0.0"
+}
